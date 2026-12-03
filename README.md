@@ -4,6 +4,10 @@
 
 ## Download and install
 
+**Also available on [Nexus Mods](https://www.nexusmods.com/thewolfamongus/mods/41)**, where you can find the mod page and available downloads. Check that you choose version 0.1.2 or newer.
+
+If you find the mod useful and want to help other players find the mod please feel free to give an endorsement on the [Nexus page](https://www.nexusmods.com/thewolfamongus/mods/41).
+
 Choose one setup interface for the same fix:
 
 - **[Graphical setup 0.1.2](https://github.com/Squibster99/wolf-among-us-remastered-ultrawide-fix/releases/tag/v0.1.2)**: download the `.7z` under Assets, extract it, close the game and run `Ultrawide Setup.exe`.
