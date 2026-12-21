@@ -5,6 +5,8 @@ on:
     paths:
       - 'releases/The-Wolf-Among-Us-Remastered-Ultrawide-Fix-0.1.3.7z'
       - 'releases/The-Wolf-Among-Us-Remastered-Ultrawide-Fix-PowerShell-0.1.3.7z'
+      - 'releases/v0.1.3-notes.md'
+      - 'releases/v0.1.3-powershell-notes.md'
   workflow_dispatch:
 permissions:
   contents: write
@@ -37,5 +39,7 @@ jobs:
           if ! gh release view v0.1.3 >/dev/null 2>&1; then
             gh release create v0.1.3 --target "$COMMIT" --prerelease --title 'Ultrawide Fix 0.1.3 - Graphical Setup (Patch 1 support)' --notes-file v0.1.3-notes.md "$GRAPHICAL" "$GRAPHICAL.sha256"
           fi
+          gh release edit v0.1.3 --notes-file v0.1.3-notes.md
+          gh release edit v0.1.3-powershell --notes-file v0.1.3-powershell-notes.md
           gh release edit v0.1.2 --title 'Ultrawide Fix 0.1.2 - superseded by 0.1.3 (does not support Patch 1)'
           gh release edit v0.1.2-powershell --title 'Ultrawide Fix PowerShell 0.1.2 - superseded by 0.1.3 (does not support Patch 1)'

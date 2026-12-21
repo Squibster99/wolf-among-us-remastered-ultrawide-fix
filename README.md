@@ -1,14 +1,15 @@
 # The Wolf Among Us Remastered - Ultrawide Fix
 
+> ### [Download from Nexus Mods](https://www.nexusmods.com/thewolfamongus/mods/41?tab=files)
+> Please download the mod from Nexus if you can: it supports the work and the author. If you find it useful, please leave an endorsement on the [mod page](https://www.nexusmods.com/thewolfamongus/mods/41), which also helps other players find it.
+
 **Use version 0.1.3.** The game's Patch 1 (16 December 2026) replaced the executable, which removed earlier versions of this fix, and shows black bars at the sides on ultrawide monitors. Version 0.1.3 supports Patch 1 and the launch version. It is player-confirmed at 3440 x 1440 on Patch 1; other modes and a complete playthrough remain unverified. Also check out my other Wolf Among Us Remastered mods here:https://www.nexusmods.com/profile/Squibster99/mods?gameId=4646 
 
 ## Download and install
 
-**Also available on [Nexus Mods](https://www.nexusmods.com/thewolfamongus/mods/41)**, where you can find the mod page and available downloads. Check that you choose version 0.1.3 or newer.
+**Recommended: [download from Nexus Mods](https://www.nexusmods.com/thewolfamongus/mods/41?tab=files).** Choose version 0.1.3 or newer. The graphical setup is under Main files and the PowerShell setup is under Optional files.
 
-If you find the mod useful and want to help other players find the mod please feel free to give an endorsement on the [Nexus page](https://www.nexusmods.com/thewolfamongus/mods/41).
-
-Choose one setup interface for the same fix:
+The same files are also here on GitHub if you can't use Nexus. Choose one setup interface for the same fix:
 
 - **[Graphical setup 0.1.3](https://github.com/Squibster99/wolf-among-us-remastered-ultrawide-fix/releases/tag/v0.1.3)**: download the `.7z` under Assets, extract it, close the game and run `Ultrawide Setup.exe`.
 - **[PowerShell setup 0.1.3](https://github.com/Squibster99/wolf-among-us-remastered-ultrawide-fix/releases/tag/v0.1.3-powershell)**: extract the complete folder and run `Ultrawide Setup.ps1` in **Windows PowerShell 5.1** (`powershell.exe`, not PowerShell 7). Read its instructions for protected-folder permissions and script-policy troubleshooting.
