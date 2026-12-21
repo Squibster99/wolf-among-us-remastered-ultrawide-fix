@@ -7,6 +7,8 @@ on:
       - 'releases/The-Wolf-Among-Us-Remastered-Ultrawide-Fix-PowerShell-0.1.3.7z'
       - 'releases/v0.1.3-notes.md'
       - 'releases/v0.1.3-powershell-notes.md'
+      - 'releases/v0.1.2-notes.md'
+      - 'releases/v0.1.2-powershell-notes.md'
   workflow_dispatch:
 permissions:
   contents: write
@@ -24,7 +26,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for file in "$GRAPHICAL" "$GRAPHICAL.sha256" "$POWERSHELL" "$POWERSHELL.sha256" v0.1.3-notes.md v0.1.3-powershell-notes.md; do
+          for file in "$GRAPHICAL" "$GRAPHICAL.sha256" "$POWERSHELL" "$POWERSHELL.sha256" v0.1.3-notes.md v0.1.3-powershell-notes.md v0.1.2-notes.md v0.1.2-powershell-notes.md; do
             gh api "repos/$GH_REPO/contents/releases/$file?ref=$COMMIT" --jq .content | tr -d '\n' | base64 --decode > "$file"
           done
           sha256sum --check "$GRAPHICAL.sha256"
@@ -41,5 +43,5 @@ jobs:
           fi
           gh release edit v0.1.3 --notes-file v0.1.3-notes.md
           gh release edit v0.1.3-powershell --notes-file v0.1.3-powershell-notes.md
-          gh release edit v0.1.2 --title 'Ultrawide Fix 0.1.2 - superseded by 0.1.3 (does not support Patch 1)'
-          gh release edit v0.1.2-powershell --title 'Ultrawide Fix PowerShell 0.1.2 - superseded by 0.1.3 (does not support Patch 1)'
+          gh release edit v0.1.2 --notes-file v0.1.2-notes.md --title 'Ultrawide Fix 0.1.2 - superseded by 0.1.3 (does not support Patch 1)'
+          gh release edit v0.1.2-powershell --notes-file v0.1.2-powershell-notes.md --title 'Ultrawide Fix PowerShell 0.1.2 - superseded by 0.1.3 (does not support Patch 1)'
