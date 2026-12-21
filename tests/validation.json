@@ -1,20 +1,24 @@
 {
-    "version":  "0.1.2",
-    "modes":  [
-                  "2560x1080",
-                  "3440x1440",
-                  "3840x1600",
-                  "5120x1440",
-                  "3000x1250"
-              ],
-    "independent_filename_CRC64":  true,
-    "final_archive_payload_decrypted_compared_and_parsed":  true,
-    "graphical_and_powershell_archive_bytes_identical":  true,
-    "install_update_exact_undo_and_refusal_checks":  "passed",
-    "previous_broken_graphical_install_update_and_undo":  "passed",
-    "stripped_lua_matches_player_tested_v2":  true,
-    "player_confirmation":  "Corrected graphical v2: save loaded into gameplay at 3440x1440",
-    "other_modes_gameplay":  "Not confirmed",
-    "full_playthrough":  "Not performed",
-    "installed_game_modified":  false
+  "version": "0.1.3",
+  "supported_builds": [
+    "PCS.18.3.7896 (Patch 1)",
+    "PCS.18.3.7585 (launch version)"
+  ],
+  "modes": [
+    "2560x1080",
+    "3440x1440",
+    "3840x1600",
+    "5120x1440",
+    "3000x1250"
+  ],
+  "independent_filename_CRC64": true,
+  "final_archive_payload_decrypted_compared_and_parsed": true,
+  "graphical_and_powershell_archive_bytes_identical": true,
+  "install_update_exact_undo_and_refusal_checks": "passed on private copies of both builds",
+  "update_and_undo_after_game_patch": "passed, including migration from released 0.1.2",
+  "unknown_future_build": "install refused without changes; undo removes the addon",
+  "launch_build_lua_matches_player_tested_0_1_2": true,
+  "player_confirmation": "3440x1440 on Patch 1 and on the launch version",
+  "other_modes_gameplay": "Not confirmed",
+  "full_playthrough": "Not performed"
 }

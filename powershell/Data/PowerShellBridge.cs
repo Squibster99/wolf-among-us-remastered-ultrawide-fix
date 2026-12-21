@@ -5,7 +5,7 @@ public static class UltrawidePowerShell {
  public static void Initialize(string folder){Ultrawide.DataDirectory=Path.GetFullPath(folder);}
  public static string Install(string game,int width,int height){return Ultrawide.Apply(game,width,height);}
  public static string Undo(string game){return Ultrawide.Undo(game);}
- public static string Check(string game){string path=Path.Combine(game,Ultrawide.Exe);if(!File.Exists(path))throw new Exception("Game executable not found in that folder.");string hash=Ultrawide.Hash(File.ReadAllBytes(path));if(hash==Ultrawide.Original)return "Supported original executable. Ready to install.";if(hash==Ultrawide.Patched)return "Supported executable; the ultrawide rendering correction is already present.";throw new Exception("Unsupported or otherwise modified executable. No changes made.");}
+ public static string Check(string game){string path=Path.Combine(game,Ultrawide.Exe);if(!File.Exists(path))throw new Exception("Game executable not found in that folder.");var hash=Ultrawide.Hash(File.ReadAllBytes(path));var build=Ultrawide.Find(hash);if(build==null)throw new Exception("Unsupported or otherwise modified executable. No changes made. The game may have been updated since this setup was released.");return "Supported game version: "+build.Label+". "+(hash==build.Original?"Ready to install.":"The ultrawide rendering correction is already present.");}
  [StructLayout(LayoutKind.Sequential,CharSet=CharSet.Unicode)] struct Mode {
   [MarshalAs(UnmanagedType.ByValTStr,SizeConst=32)]public string Device;
   public ushort Spec,Driver,Size,Extra;public uint Fields;public int X,Y;public uint Orientation,Fixed;

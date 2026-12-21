@@ -1,23 +1,28 @@
 THE WOLF AMONG US REMASTERED — ULTRAWIDE FIX
-Version 0.1.2 • Community test release • 30 October 2026
+Version 0.1.3 • Community test release • 21 December 2026
 
 WHAT IT DOES
 
 Removes the game's forced 16:9 rendering restriction and adds common ultrawide resolutions to its graphics menu. A small Windows setup tool lets you add your own resolution too.
 
+WHY THIS UPDATE IS NEEDED
+
+The game's Patch 1 (16 December 2026) replaced the game executable, which removed
+the ultrawide fix. Patch 1 lists ultrawide resolutions itself, but it deliberately
+shows the picture in 16:9 with black bars at the sides. Version 0.1.3 supports
+Patch 1 and restores the full-width picture. The launch version is still supported.
+
+It also keeps the new Italian language option, which the older menu addon would hide.
+
 UPDATING FROM AN EARLIER SETUP
 
-Close the game and run this setup, choose the same game folder/resolution,
-then Install / update. It can update a recognised earlier setup installation
-using its existing receipt and backups. You do not need to start a new game.
-Do not manually replace the game addon files or delete the receipt/backups.
+Close the game, run this setup, choose the same game folder and resolution, then
+Install / update. Setup recognises an older installation even though the game was
+updated underneath it. You do not need to start a new game. Please do not delete
+the receipt or backups first.
 
-Version 0.1.2 fixes two packaging errors in earlier public setups: an incorrect
-menu resource identifier and a verification step that accidentally decrypted
-the script before saving it. Earlier packages could prevent gameplay loading.
-Both corrections are included here. If you already used Undo, install normally.
-Undo restores the state before the first installation recorded by the receipt,
-which can be an older ultrawide addon if one was present beforehand.
+If the game is updated again in future, setup will refuse to patch a version it
+does not know. Undo still works in that case and removes the ultrawide addon files.
 
 QUICK START
 
@@ -41,7 +46,7 @@ RESOLUTIONS AND WHAT HAS ACTUALLY BEEN TESTED
 
 A resolution appearing in the menu does not prove that your display, driver or every game scene supports it correctly. Setup can accept custom dimensions between 800–16384 wide and 600–8640 high; those input limits are not a claim that all such modes work.
 
-The setup's preset/custom generation, bytecode/archive output, installation, update, exact undo, prior-version restoration and changed-file checks were tested on private game-copy fixtures. The setup window itself has not had a desktop interaction test. The corrected graphical test build loaded a save into gameplay successfully at 3440x1440; a complete in-game playthrough has not been performed. Treat this as an initial test release, not a guarantee of flawless support for every screen.
+The corrected 0.1.2 setup was player-confirmed at 3440x1440 on the launch version. The Patch 1 support makes the same one-byte change at its new position in the updated executable and passed the same offline checks; a complete playthrough has not been performed.
 
 KNOWN LIMITATIONS
 
@@ -52,15 +57,17 @@ KNOWN LIMITATIONS
 - Setup detects your primary display, not necessarily the monitor you use for the game.
 - Other mods that replace Menu_settings.lua may conflict with this resolution-menu addon.
 
-SUPPORTED GAME BUILD
+SUPPORTED GAME VERSIONS
 
-This release supports the specific Windows x64 executable investigated with resource build PCS.18.3.7585. A matching version label alone is not enough: setup checks the entire executable before making its one-byte change.
+Two Windows x64 game versions are supported. Setup checks the entire executable, not just its version label.
 
-Original executable SHA-256:
-  e8cedcf34066760e480689d44964dc5596f5585c77a19a2627786a8163a65616
+Patch 1, 16 December 2026 (resource build PCS.18.3.7896)
+  original:       be0985cb0f93cc576b95a5a221761025354540179595ce809f463fae02d17d5f
+  with this fix:  62fcacbe874d7f7d77fa6a7a8562f7850b0cabd5efb27523adc2ccbb25c39a5e
 
-Executable with this exact correction:
-  460b789149554cf31dfbef60b16cf503a7afd19a3b3f1f79a6bd119b4821a615
+Launch version (resource build PCS.18.3.7585)
+  original:       e8cedcf34066760e480689d44964dc5596f5585c77a19a2627786a8163a65616
+  with this fix:  460b789149554cf31dfbef60b16cf503a7afd19a3b3f1f79a6bd119b4821a615
 
 Different or otherwise modified executables are refused. If setup says your build is unsupported, do not force this patch or manually apply its offset to another version.
 
@@ -74,7 +81,7 @@ UNDO
 
 Close the game, run the setup, choose the same game folder, and click "Undo setup changes".
 
-Undo restores the executable and the two ultrawide addon files to their state immediately before the first installation with this setup. If a recognized ultrawide fix was already installed, undo restores that previous state.
+Undo restores the executable and the two ultrawide addon files to their state immediately before the first installation with this setup. If a recognized ultrawide fix was already installed, undo restores that previous state. If the game itself was updated after installation, undo removes the ultrawide addon and leaves the updated game in its normal state.
 
 Setup records ownership and file hashes in UltrawideFix.install.xml. Backups are kept in a dated UltrawideFix-backup-* folder beside the game executable. Keep the receipt and backup folder until you no longer need undo. Setup refuses to overwrite or undo addon files that have changed unexpectedly. Backups are retained after undo.
 
@@ -82,7 +89,7 @@ Your current saves and display preferences are not restored from an old backup. 
 
 WHAT IS CHANGED
 
-- One executable byte disables the forced-ratio flag on the supported build.
+- One executable byte disables the forced-ratio flag.
 - Archives/Fables_pc_Ultrawide_ar_all.ttarch2 is generated with the chosen custom mode.
 - Archives/_resdesc_50_Ultrawide.lua loads that resolution-menu addon.
 - A setup receipt and dated backup folder support undo.

@@ -1,0 +1,41 @@
+name: Publish ultrawide 0.1.3
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'releases/The-Wolf-Among-Us-Remastered-Ultrawide-Fix-0.1.3.7z'
+      - 'releases/The-Wolf-Among-Us-Remastered-Ultrawide-Fix-PowerShell-0.1.3.7z'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      COMMIT: ${{ github.sha }}
+      GRAPHICAL: The-Wolf-Among-Us-Remastered-Ultrawide-Fix-0.1.3.7z
+      POWERSHELL: The-Wolf-Among-Us-Remastered-Ultrawide-Fix-PowerShell-0.1.3.7z
+    steps:
+      - name: Fetch committed packages and verify checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in "$GRAPHICAL" "$GRAPHICAL.sha256" "$POWERSHELL" "$POWERSHELL.sha256" v0.1.3-notes.md v0.1.3-powershell-notes.md; do
+            gh api "repos/$GH_REPO/contents/releases/$file?ref=$COMMIT" --jq .content | tr -d '\n' | base64 --decode > "$file"
+          done
+          sha256sum --check "$GRAPHICAL.sha256"
+          sha256sum --check "$POWERSHELL.sha256"
+      - name: Publish both editions and mark 0.1.2 superseded
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! gh release view v0.1.3-powershell >/dev/null 2>&1; then
+            gh release create v0.1.3-powershell --target "$COMMIT" --prerelease --title 'Ultrawide Fix 0.1.3 - PowerShell (Patch 1 support)' --notes-file v0.1.3-powershell-notes.md "$POWERSHELL" "$POWERSHELL.sha256"
+          fi
+          if ! gh release view v0.1.3 >/dev/null 2>&1; then
+            gh release create v0.1.3 --target "$COMMIT" --prerelease --title 'Ultrawide Fix 0.1.3 - Graphical Setup (Patch 1 support)' --notes-file v0.1.3-notes.md "$GRAPHICAL" "$GRAPHICAL.sha256"
+          fi
+          gh release edit v0.1.2 --title 'Ultrawide Fix 0.1.2 - superseded by 0.1.3 (does not support Patch 1)'
+          gh release edit v0.1.2-powershell --title 'Ultrawide Fix PowerShell 0.1.2 - superseded by 0.1.3 (does not support Patch 1)'
